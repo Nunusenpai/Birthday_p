@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daylin's Birthday Browser v6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="floating-decor">
+    <img src="assets/star_pink.png" class="float f1" alt="">
+    <img src="assets/cherries.webp" class="float f2" alt="">
+    <img src="assets/flowers.png" class="float f3" alt="">
+    <img src="assets/star_green.webp" class="float f4" alt="">
+  </div>
+
+  <div id="app" class="app-shell">
+    <section id="startScreen" class="screen start-screen active">
+      <h1>Happy Birthday Daylin</h1>
+      <img src="assets/birthday_boy_front.png" class="start-avatar pulsey" alt="Daylin birthday boy">
+      <button id="startBtn" class="primary-btn large-btn">Supreme Leader Nunu Senpai wants you to Start your Birthday Adventure 🎀</button>
+    </section>
+
+    <section id="hangmanScreen" class="screen center-screen hidden">
+      <div class="hangman-card glass fade-in">
+        <p class="eyebrow">first challenge</p>
+        <h2>Beat hangman before you can make a wish</h2>
+        <p class="subtext small">Guess the secret birthday phrase to unlock the cake ceremony.</p>
+        <div class="hangman-figure-wrap">
+          <div class="hangman-drawing">
+            <div class="gallows base"></div>
+            <div class="gallows pole"></div>
+            <div class="gallows top"></div>
+            <div class="gallows rope"></div>
+            <div class="part head hidden"></div>
+            <div class="part body hidden"></div>
+            <div class="part arm left hidden"></div>
+            <div class="part arm right hidden"></div>
+            <div class="part leg left hidden"></div>
+            <div class="part leg right hidden"></div>
+          </div>
+          <div class="hangman-copy">
+            <div id="hangmanWord" class="hangman-word"></div>
+            <div class="note-box">Wrong guesses: <strong id="wrongCount">0</strong>/6</div>
+            <p id="hangmanStatus" class="fact-text small">Pick letters below.</p>
+          </div>
+        </div>
+        <div id="letterBank" class="letter-bank"></div>
+        <button id="continueFromHangman" class="primary-btn hidden">Go To Cake ✨</button>
+      </div>
+    </section>
+
+    <section id="wishScreen" class="screen center-screen hidden">
+      <div class="wish-cake-card glass fade-in">
+        <p class="eyebrow">birthday ceremony</p>
+        <h2>I know you want to eat the giant cake you fattyboomboom</h2>
+        <p class="subtext">Tap the giant cake to light the candles. Then make your wish OK🤷</p>
+        <div id="cakeStage" class="cake-stage">
+          <div class="light light-1"></div>
+          <div class="light light-2"></div>
+          <div class="light light-3"></div>
+          <div class="light light-4"></div>
+          <div class="light light-5"></div>
+          <button id="cakeTapBtn" class="cake-button" aria-label="Tap birthday cake">
+            <div class="cake-wrap">
+              <div class="cake-candles">
+                <span class="candle"><span class="flame">🕯️</span></span>
+                <span class="candle"><span class="flame">🕯️</span></span>
+                <span class="candle"><span class="flame">🕯️</span></span>
+              </div>
+              <div class="cake-top-decor">🍓 ✨ 🍓 ✨ 🍓</div>
+              <div class="cake-layer top"></div>
+              <div class="cake-layer middle"></div>
+              <div class="cake-layer bottom"></div>
+              <div class="cake-plate"></div>
+            </div>
+          </button>
+          <div id="cakeSparkles" class="cake-sparkles hidden">🔥 ✨ 🔥 ✨ 🔥 ✨</div>
+        </div>
+        <button id="makeWishBtn" class="primary-btn hidden">Make a Wish, Something you really really want</button>
+      </div>
+    </section>
+
+    <section id="loadingScreen" class="screen center-screen hidden">
+      <div class="loading-card glass fade-in">
+        <div class="loading-cake">🎂</div>
+        <h2>Generating your wish…</h2>
+        <p class="subtext small">Please wait while the birthday system processes extreme levels of nonsense.</p>
+        <div class="loader-bar"><span id="loaderFill"></span></div>
+        <div id="loaderText" class="loader-text">1%</div>
+      </div>
+    </section>
+
+    <section id="factScreen" class="screen hidden center-screen">
+      <div class="fact-card glass fade-in">
+        <img id="factImage" class="fact-image" src="assets/wish_noted.png" alt="fact visual">
+        <p class="eyebrow" id="factEyebrow">wish processing</p>
+        <h2 id="factTitle">Wish noted!</h2>
+        <p id="factText" class="fact-text">Your wish has been logged into the birthday database.</p>
+        <div id="skyPreview" class="sky-preview hidden">
+          <div class="sky-sun"></div>
+          <div class="sky-cloud cloud-a"></div>
+          <div class="sky-cloud cloud-b"></div>
+          <div class="sky-cloud cloud-c"></div>
+          <div class="sky-caption">This is what a beautiful sky looks like 💙</div>
+        </div>
+        <button id="factNextBtn" class="primary-btn">Go Next Go Next</button>
+      </div>
+    </section>
+
+    <section id="gamesHub" class="screen hidden">
+      <div class="hub-header glass fade-in">
+        <div>
+          <p class="eyebrow">birthday quest log</p>
+          <h2>Game section</h2>
+          <p class="subtext small">Complete every game to unlock the final wish reveal.</p>
+        </div>
+        <div class="progress-box">Completed: <strong id="gamesDone">0</strong>/5</div>
+      </div>
+
+      <div class="game-grid">
+          <article class="game-card glass hover-pop">
+          <img src="assets/cat.png" alt="cat">
+          <h3>1. Sticker Match</h3>
+          <p>Match all the cute pairs.</p>
+          <button data-game="memory" class="open-game primary-btn small-btn">Play</button>
+          <span id="done-memory" class="status-pill">Not done</span>
+        </article>
+        <article class="game-card glass hover-pop">
+          <img src="assets/star_dual.webp" alt="star">
+          <h3>2. Star Pop</h3>
+          <p>I'm not gonna tell you how to play this one.</p>
+          <button data-game="starpop" class="open-game primary-btn small-btn">Play</button>
+          <span id="done-starpop" class="status-pill">Not done</span>
+        </article>
+        <article id="easyBtnCard" class="game-card glass hidden pop-in hover-pop">
+          <img src="assets/blob_hearts.png" alt="button">
+          <h3>3. Click Me To Win</h3>
+          <p>Trust the button. Totally easy. ezpz</p>
+          <button data-game="easybtn" class="open-game primary-btn small-btn">Play</button>
+          <span id="done-easybtn" class="status-pill">Not done</span>
+        </article>
+        <article class="game-card glass hover-pop">
+          <img src="assets/fat_snake.png" alt="snake">
+          <h3>4. Chonky Snake</h3>
+          <p>Collect snacks to make snake fat like you</p>
+          <button data-game="snake" class="open-game primary-btn small-btn">Play</button>
+          <span id="done-snake" class="status-pill">Not done</span>
+        </article>
+        <article class="game-card glass hover-pop">
+          <img src="assets/cupcake.png" alt="cake game">
+          <h3>5. Falling Cake Chaos</h3>
+          <p>Catch me if you can little boi</p>
+          <button data-game="catch" class="open-game primary-btn small-btn">Play</button>
+          <span id="done-catch" class="status-pill">Not done</span>
+        </article>
+      </div>
+
+      <button id="finalRevealBtn" class="primary-btn hidden">Click if you want your wish to be fullfilled</button>
+    </section>
+
+    <section id="finalScreen" class="screen hidden center-screen">
+      <div class="final-card glass fade-in">
+        <div id="finalPhase1">
+          <p class="eyebrow">supreme leader nunu</p>
+          <h2>Your wish has been granted by Supreme Leader Nunu!</h2>
+          <div class="transform-wrap">
+            <img src="assets/girl_transform.png" class="transform-img" alt="magical makeover avatar">
+            <img src="assets/birthday_boy_front.png" class="transform-mini before" alt="before avatar">
+          </div>
+          <p class="final-caption">Congratulations Daylin, your magical birthday makeover has been granted. Transgender transformation successful! 💖</p>
+          <button id="changeBackBtn" class="primary-btn">Just kidding, I will change you back into yourself 🤪</button>
+        </div>
+        <div id="finalPhase2" class="hidden">
+          <p class="eyebrow">reverse wish activated</p>
+          <h2>Happy Birthday Daylin 🎉</h2>
+          <img src="assets/birthday_boy.png" class="birthday-boy-pop" alt="birthday boy">
+          <p class="final-caption">You are officially back to yourself fattyboom utus putus boi!<br> Lol happy birthday. Hope your birthday is as chaotic and fun as this game. <br> Thank you for always being there for me. ❤️</p>
+          <button id="restartBtn" class="primary-btn">Play Again</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="gameModal" class="modal hidden">
+    <div class="modal-card glass">
+      <button id="closeModalBtn" class="close-btn">×</button>
+      <div id="gameContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="script.js"></script>
+</body>
+</html>
